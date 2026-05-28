@@ -333,7 +333,7 @@ export default function Hero() {
 
       {/* HUGE OVERLAID NAME SPLIT (Desktop: behind portrait, Mobile: stacked text) */}
       <div className="absolute inset-0 w-full h-full hidden md:flex items-center justify-center pointer-events-none z-10 select-none overflow-hidden">
-        <div className="w-full flex justify-between items-center relative font-serif text-[8vw] uppercase tracking-tighter leading-none text-foreground">
+        <div className="w-full max-w-7xl mx-auto px-6 h-full flex justify-between items-center relative font-serif text-[8vw] xl:text-[6.8rem] uppercase tracking-tighter leading-none text-foreground">
           <div className="hero-title-left text-right w-1/2 flex items-center justify-end h-full pr-[2vw]">
             <span className="hero-title-left-inner inline-block">SIDDHANT</span>
           </div>
