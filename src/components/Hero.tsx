@@ -208,6 +208,9 @@ export default function Hero() {
 
   return (
     <section ref={container} className="relative min-h-screen flex flex-col justify-center items-center py-20 px-6 overflow-hidden bg-background text-foreground select-none">
+      {/* Visually hidden H1 for SEO and screen-reader accessibility */}
+      <h1 className="sr-only">Siddhant Dhende</h1>
+
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent-primary/5 blur-[120px] rounded-full pointer-events-none" />
 
@@ -216,8 +219,8 @@ export default function Hero() {
         
         {/* Mobile typography replacement (hidden on desktop) */}
         <div className="md:hidden text-center z-15 flex flex-col gap-2 mb-2 select-none pointer-events-none order-1">
-          <h1 className="hero-mobile-title-first font-serif text-5xl uppercase tracking-tighter text-foreground leading-none">SIDDHANT</h1>
-          <h1 className="hero-mobile-title-second font-serif text-5xl uppercase tracking-tighter text-foreground leading-none">DHENDE</h1>
+          <h2 className="hero-mobile-title-first font-serif text-5xl uppercase tracking-tighter text-foreground leading-none">SIDDHANT</h2>
+          <h2 className="hero-mobile-title-second font-serif text-5xl uppercase tracking-tighter text-foreground leading-none">DHENDE</h2>
         </div>
 
         {/* LEFT SIDE (Mobile: bottom/stacked, Desktop: floating left) */}
@@ -330,14 +333,14 @@ export default function Hero() {
 
       {/* HUGE OVERLAID NAME SPLIT (Desktop: behind portrait, Mobile: stacked text) */}
       <div className="absolute inset-0 w-full h-full hidden md:flex items-center justify-center pointer-events-none z-10 select-none overflow-hidden">
-        <h1 className="w-full flex justify-between items-center relative font-serif text-[8vw] uppercase tracking-tighter leading-none text-foreground">
-          <span className="hero-title-left text-right w-1/2 flex items-center justify-end h-full pr-[2vw]">
+        <div className="w-full flex justify-between items-center relative font-serif text-[8vw] uppercase tracking-tighter leading-none text-foreground">
+          <div className="hero-title-left text-right w-1/2 flex items-center justify-end h-full pr-[2vw]">
             <span className="hero-title-left-inner inline-block">SIDDHANT</span>
-          </span>
-          <span className="hero-title-right text-left w-1/2 flex items-center justify-start h-full pl-[2vw]">
+          </div>
+          <div className="hero-title-right text-left w-1/2 flex items-center justify-start h-full pl-[2vw]">
             <span className="hero-title-right-inner inline-block">DHENDE</span>
-          </span>
-        </h1>
+          </div>
+        </div>
       </div>
 
 
