@@ -67,7 +67,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  scroll-behavior: smooth;
+  scroll-behavior: auto !important;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -192,5 +192,26 @@ html:not(.dark) .glass-panel-hover:hover {
 .mask-path {
   stroke-dasharray: 2000;
   stroke-dashoffset: 2000;
+}
+
+/* Lenis Smooth Scroll Optimization */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
 }
 

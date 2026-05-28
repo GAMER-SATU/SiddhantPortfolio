@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
+import Lenis from "lenis";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { ToggleTheme } from "@/components/ui/ToggleTheme";
 import { SmoothCursor } from "@/components/lightswind/smooth-cursor";
@@ -33,7 +33,7 @@ export default function ClientPageWrapper({ children }: ClientPageWrapperProps) 
   }, []);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+    gsap.registerPlugin(ScrollTrigger);
   }, []);
 
   useEffect(() => {
@@ -92,17 +92,25 @@ export default function ClientPageWrapper({ children }: ClientPageWrapperProps) 
 
   useEffect(() => {
     if (!loading) {
-      const initSmoother = setTimeout(() => {
-        ScrollSmoother.create({
-          wrapper: "#smooth-wrapper",
-          content: "#smooth-content",
-          smooth: 1.5,
-          effects: true,
-          smoothTouch: 0.1,
-        });
-        ScrollTrigger.refresh();
-      }, 100);
-      return () => clearTimeout(initSmoother);
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+
+      lenis.on("scroll", ScrollTrigger.update);
+
+      const tick = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+
+      ScrollTrigger.refresh();
+
+      return () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
     }
   }, [loading]);
 
