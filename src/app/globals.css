@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+@plugin 'lightswind/plugin';
+@variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-industrial-900: var(--industrial-900);
+  --color-industrial-800: var(--industrial-800);
+  --color-industrial-700: var(--industrial-700);
+  --color-industrial-600: var(--industrial-600);
+  
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-success: var(--accent-success);
+  --color-accent-warning: var(--accent-warning);
+  --color-accent-danger: var(--accent-danger);
+
+  --font-sans: var(--font-plus-jakarta);
+  --font-serif: var(--font-prata);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-script: var(--font-caveat);
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #0A0C10;
+  
+  --industrial-900: #F3F4F6;
+  --industrial-800: #E5E7EB;
+  --industrial-700: #D1D5DB;
+  --industrial-600: #9CA3AF;
+  
+  --accent-primary: #1D4ED8; /* Premium Cobalt Blue in light mode */
+  --accent-secondary: #4B5563;
+  --accent-success: #059669;
+  --accent-warning: #D97706;
+  --accent-danger: #DC2626;
+
+  --grid-color: rgba(0, 0, 0, 0.05);
+  --dot-color: rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #FFFFFF;
+  
+  --industrial-900: #0a0c10;
+  --industrial-800: #12151c;
+  --industrial-700: #1a1e28;
+  --industrial-600: #252b36;
+  
+  --accent-primary: #D5FF40; /* High-contrast Lime Green in dark mode */
+  --accent-secondary: #C0C2B8;
+  --accent-success: #34d399;
+  --accent-warning: #fbbf24;
+  --accent-danger: #f87171;
+
+  --grid-color: rgba(255, 255, 255, 0.03);
+  --dot-color: rgba(255, 255, 255, 0.1);
+}
+
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.font-display-serif {
+  font-family: var(--font-prata), serif;
+}
+
+/* Custom Scrollbar for industrial feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--industrial-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--industrial-600);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--industrial-700);
+}
+
+/* Background grid effect */
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(18, 21, 28, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dark .glass-panel {
+  background: rgba(18, 21, 28, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Light mode glass panel adaptation */
+html:not(.dark) .glass-panel {
+  background: rgba(243, 244, 246, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(26, 30, 40, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html:not(.dark) .glass-panel-hover:hover {
+  background: rgba(229, 231, 235, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Utility to hide scrollbar but allow scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Draggable Editorial Marquee & Spin animations */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Premium Signature Transition Utilities */
+.signature-image-accent {
+  transition: filter 0.3s ease;
+}
+
+.dark .signature-image-accent {
+  filter: invert(1) brightness(1.2) drop-shadow(0 0 12px rgba(213, 255, 64, 0.2));
+}
+
+.mask-path {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+}
+
